@@ -13,24 +13,19 @@ An agent skill ([`SKILL.md`](./SKILL.md)) that encourages coding agents to use i
 
 ## Installation
 
-Place this repository (or its `SKILL.md` file) in a `sidequests/` folder inside your agent harness's skills directory.
+Clone this repository directly into your agent harness's skills directory, or copy `SKILL.md` into a `sidequests/` folder.
 
 ### User-level (all projects)
 
-Copy or symlink into the skills directory for your tool:
-
 ```bash
 # Shared Agent Skills / Intent
-mkdir -p ~/.agents/skills
-ln -s /path/to/sidequests ~/.agents/skills/sidequests
+git clone https://github.com/spullara/sidequests.git ~/.agents/skills/sidequests
 
 # Claude Code
-mkdir -p ~/.claude/skills
-ln -s /path/to/sidequests ~/.claude/skills/sidequests
+git clone https://github.com/spullara/sidequests.git ~/.claude/skills/sidequests
 
 # Antigravity global config
-mkdir -p ~/.gemini/config/skills
-ln -s /path/to/sidequests ~/.gemini/config/skills/sidequests
+git clone https://github.com/spullara/sidequests.git ~/.gemini/config/skills/sidequests
 ```
 
 ### Project-level (checked into a repository)
@@ -40,11 +35,11 @@ Copy `SKILL.md` into your project's skills folder so the whole team gets it:
 ```bash
 # Agent Skills / Antigravity / Intent
 mkdir -p .agents/skills/sidequests
-cp /path/to/sidequests/SKILL.md .agents/skills/sidequests/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/spullara/sidequests/main/SKILL.md -o .agents/skills/sidequests/SKILL.md
 
 # Claude Code
 mkdir -p .claude/skills/sidequests
-cp /path/to/sidequests/SKILL.md .claude/skills/sidequests/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/spullara/sidequests/main/SKILL.md -o .claude/skills/sidequests/SKILL.md
 ```
 
 Once installed, agents discover `sidequests` automatically from the YAML frontmatter in `SKILL.md` and load it when entering a wait or when you ask them to work on sidequests.
